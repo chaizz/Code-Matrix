@@ -7,6 +7,10 @@
   "engines": {
     "vscode": "^1.85.0"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chaizz/Code-Matrix.git"
+  },
   "categories": [
     "Other"
   ],
@@ -15,6 +19,24 @@
   ],
   "main": "./out/extension.js",
   "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeMatrix-explorer",
+          "title": "Code Matrix",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "codeMatrix-explorer": [
+        {
+          "type": "webview",
+          "id": "codeMatrix.dashboard",
+          "name": "Dashboard"
+        }
+      ]
+    },
     "commands": [
       {
         "command": "codeMatrix.countWorkspace",
@@ -23,6 +45,10 @@
       {
         "command": "codeMatrix.countActiveFile",
         "title": "Code Matrix: 统计当前文件 (Count Active File)"
+      },
+      {
+        "command": "codeMatrix.showDashboard",
+        "title": "Code Matrix: 打开仪表盘 (Show Dashboard)"
       }
     ],
     "configuration": {
@@ -53,24 +79,42 @@
     }
   },
   "scripts": {
-    "vscode:prepublish": "npm run compile",
+    "vscode:prepublish": "pnpm run build-webview && pnpm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "pretest": "npm run compile && npm run lint",
+    "build-webview": "webpack --mode production",
+    "watch-webview": "webpack --mode development --watch",
+    "pretest": "pnpm run compile && pnpm run lint",
     "lint": "eslint src --ext ts",
     "test": "node ./out/test/runTest.js"
   },
   "devDependencies": {
-    "@types/vscode": "^1.85.0",
     "@types/glob": "^8.1.0",
     "@types/mocha": "^10.0.6",
     "@types/node": "18.x",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/vscode": "^1.85.0",
     "@typescript-eslint/eslint-plugin": "^6.15.0",
     "@typescript-eslint/parser": "^6.15.0",
+    "@vscode/test-electron": "^2.3.8",
+    "@vscode/vsce": "^3.7.1",
+    "css-loader": "^7.1.4",
     "eslint": "^8.56.0",
     "glob": "^10.3.10",
     "mocha": "^10.2.0",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.5.4",
     "typescript": "^5.3.3",
-    "@vscode/test-electron": "^2.3.8"
+    "webpack": "^5.105.3",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "@vscode/webview-ui-toolkit": "^1.4.0",
+    "chart.js": "^4.5.1",
+    "ignore": "^5.3.1",
+    "react": "^19.2.4",
+    "react-chartjs-2": "^5.3.1",
+    "react-dom": "^19.2.4"
   }
 }
