@@ -1,0 +1,76 @@
+{
+  "name": "code-matrix",
+  "displayName": "Code Matrix",
+  "description": "Powerful code statistics for VS Code & Trae",
+  "version": "0.0.1",
+  "publisher": "chaizz",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeMatrix.countWorkspace",
+        "title": "Code Matrix: 统计工作区 (Count Workspace)"
+      },
+      {
+        "command": "codeMatrix.countActiveFile",
+        "title": "Code Matrix: 统计当前文件 (Count Active File)"
+      }
+    ],
+    "configuration": {
+      "title": "Code Matrix",
+      "properties": {
+        "codeMatrix.includes": {
+          "type": "string",
+          "default": "**/*",
+          "description": "包含的文件 Glob 模式"
+        },
+        "codeMatrix.excludes": {
+          "type": "array",
+          "default": [
+            "**/node_modules/**",
+            "**/.git/**",
+            "**/dist/**",
+            "**/out/**",
+            "**/build/**"
+          ],
+          "description": "排除的文件 Glob 模式"
+        },
+        "codeMatrix.useGitignore": {
+          "type": "boolean",
+          "default": true,
+          "description": "是否遵循 .gitignore 文件"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "18.x",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "eslint": "^8.56.0",
+    "glob": "^10.3.10",
+    "mocha": "^10.2.0",
+    "typescript": "^5.3.3",
+    "@vscode/test-electron": "^2.3.8"
+  }
+}
